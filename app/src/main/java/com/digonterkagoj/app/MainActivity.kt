@@ -513,16 +513,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun startDownload(download: PendingDownload) {
+        private fun startDownload(download: PendingDownload) {
+        val fileName = URLUtil.guessFileName(download.url, download.contentDisposition, download.mimeType)
+            .replace(Regex("[\\\\/:*?\"<>|]"), "_")
+
         try {
-            val fileName = URLUtil.guessFileName(download.url, download.contentDisposition, download.mimeType)
             val request = DownloadManager.Request(Uri.parse(download.url))
-                .addRequestHeader("User-Agent", download.userAgent)
                 .setTitle(fileName)
                 .setDescription("ডাউনলোড হচ্ছে…")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
 
+            if (!download.userAgent.isNullOrBlank()) {
+                request.addRequestHeader("User-Agent", download.userAgent)
+            }
             if (!download.mimeType.isNullOrBlank()) {
                 request.setMimeType(download.mimeType)
             }
@@ -536,7 +540,12 @@ class MainActivity : AppCompatActivity() {
             manager.enqueue(request)
             toast("ডাউনলোড শুরু হয়েছে: $fileName")
         } catch (e: Exception) {
-            toast("ডাউনলোড শুরু করা যায়নি")
+            // DownloadManager না পারলে ফাইলটি ব্রাউজারে খুলুন
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(download.url)))
+            } catch (_: Exception) {
+                toast("ডাউনলোড শুরু করা যায়নি")
+            }
         }
     }
 
