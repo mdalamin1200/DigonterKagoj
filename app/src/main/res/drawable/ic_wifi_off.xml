@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- ওয়াইফাইয়ের তিনটি চাপ -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#C40000"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M12,38 Q48,6 84,38" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#C40000"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M24,56 Q48,36 72,56" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#C40000"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M37,70 Q48,62 59,70" />
+
+    <!-- নিচের বিন্দু -->
+    <path
+        android:fillColor="#C40000"
+        android:pathData="M48,74 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- বন্ধ চিহ্ন -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#8C8C8C"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M18,18 L78,78" />
+</vector>

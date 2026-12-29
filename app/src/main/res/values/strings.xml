@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">দিগন্তের কাগজ</string>
+
+    <!-- স্প্ল্যাশ স্ক্রিনের টেকলাইন -->
+    <string name="splash_tagline">যুগ পেরিয়ে দিগন্তের পথে\nআমরা আছি দেশজুড়ে</string>
+
+    <string name="offline_title">সংযোগে সমস্যা হয়েছে</string>
+    <string name="offline_subtitle">ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+
+    <string name="exit_title">অ্যাপ থেকে বের হবেন?</string>
+    <string name="exit_message">দিগন্তের কাগজ বন্ধ করতে চান?</string>
+    <string name="exit_stay">না, থাকি</string>
+    <string name="exit_confirm">হ্যাঁ, বের হব</string>
+</resources>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- মূল ওয়েবসাইট: পুরো স্ক্রিন, কোনো হেডার বা নেভিগেশন নেই -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- স্প্ল্যাশ স্ক্রিন: লোগো, লাল দাগ, টেকলাইন, বিন্দু (প্রিভিউয়ের সাথে মিল) -->
+    <LinearLayout
+        android:id="@+id/splashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
+
+        <ImageView
+            android:id="@+id/splashLogo"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/splash_logo" />
+
+        <View
+            android:id="@+id/splashDivider"
+            android:layout_width="64dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="22dp"
+            android:background="@color/red" />
+
+        <TextView
+            android:id="@+id/splashTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.6"
+            android:text="@string/splash_tagline"
+            android:textColor="@color/ash"
+            android:textSize="21sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/splashDot1"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:background="@drawable/dot_red" />
+
+            <View
+                android:id="@+id/splashDot2"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/dot_red" />
+
+            <View
+                android:id="@+id/splashDot3"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/dot_red" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- নেটওয়ার্ক/লোড এরর স্ক্রিন (প্রিভিউয়ের সাথে মিল) -->
+    <LinearLayout
+        android:id="@+id/offlineOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="180dp"
+            android:layout_height="180dp">
+
+            <View
+                android:id="@+id/ringOuter"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ring_red" />
+
+            <View
+                android:id="@+id/ringInner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="28dp"
+                android:background="@drawable/ring_red" />
+
+            <ImageView
+                android:id="@+id/wifiIcon"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_wifi_off" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/offlineTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/offline_title"
+            android:textColor="@color/ink"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/offlineSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:text="@string/offline_subtitle"
+            android:textColor="@color/ash"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/retryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_button_primary"
+            android:minHeight="52dp"
+            android:minWidth="180dp"
+            android:paddingStart="36dp"
+            android:paddingEnd="36dp"
+            android:stateListAnimator="@null"
+            android:text="@string/retry"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+</FrameLayout>
