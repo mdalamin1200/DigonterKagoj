@@ -11,7 +11,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -19,7 +21,6 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
-import android.os.SystemClock
 import android.view.View
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
@@ -56,6 +57,7 @@ class MainActivity : AppCompatActivity() {
     private var exitDialog: Dialog? = null
     private var pendingDownload: PendingDownload? = null
     private var fileCallback: ValueCallback<Array<Uri>>? = null
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     private data class PendingDownload(
         val url: String,
@@ -117,6 +119,16 @@ class MainActivity : AppCompatActivity() {
         binding.webView.saveState(outState)
     }
 
+    override fun onStart() {
+        super.onStart()
+        registerNetworkWatcher()
+    }
+
+    override fun onStop() {
+        unregisterNetworkWatcher()
+        super.onStop()
+    }
+
     override fun onPause() {
         super.onPause()
         binding.webView.onPause()
@@ -134,6 +146,35 @@ class MainActivity : AppCompatActivity() {
         exitDialog?.dismiss()
         binding.webView.destroy()
         super.onDestroy()
+    }
+
+    // ---------------------------------------------------------------
+    // নেটওয়ার্ক পরিবর্তন শোনা
+    // ---------------------------------------------------------------
+
+    // নেট বন্ধ হলে সাথে সাথে অফলাইন স্ক্রিন দেখাবে, কোথাও ক্লিক করতে হবে না
+    private fun registerNetworkWatcher() {
+        if (networkCallback != null) return
+        val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onLost(network: Network) {
+                handler.post {
+                    // অন্য নেট (যেমন মোবাইল ডেটা) চালু থাকলে অফলাইন দেখাবে না
+                    if (!isOnline()) showOffline()
+                }
+            }
+        }
+        val request = NetworkRequest.Builder()
+            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            .build()
+        cm.registerNetworkCallback(request, callback)
+        networkCallback = callback
+    }
+
+    private fun unregisterNetworkWatcher() {
+        val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+        networkCallback?.let { runCatching { cm.unregisterNetworkCallback(it) } }
+        networkCallback = null
     }
 
     // ---------------------------------------------------------------
@@ -513,7 +554,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-        private fun startDownload(download: PendingDownload) {
+    private fun startDownload(download: PendingDownload) {
         val fileName = URLUtil.guessFileName(download.url, download.contentDisposition, download.mimeType)
             .replace(Regex("[\\\\/:*?\"<>|]"), "_")
 
@@ -543,7 +584,7 @@ class MainActivity : AppCompatActivity() {
             // DownloadManager না পারলে ফাইলটি ব্রাউজারে খুলুন
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(download.url)))
-            } catch (_: Exception) {
+            } catch (e2: Exception) {
                 toast("ডাউনলোড শুরু করা যায়নি")
             }
         }
